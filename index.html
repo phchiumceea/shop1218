@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXUS GEAR // 現代科技選物型錄 — 全家好賣+ 直購</title>
+  <style>
+    :root {
+      --bg-base: #ffffff;
+      --bg-surface: #ffffff;
+      --bg-elevated: #f4f4f5;
+      --bg-card-hover: #fafafa;
+      --border-subtle: #e4e4e7;
+      --border-strong: #18181b;
+      --text-primary: #09090b;
+      --text-secondary: #52525b;
+      --text-muted: #71717a;
+      --neon-orange: #ff5a00;
+      --neon-orange-bright: #ff7324;
+      --neon-orange-glow: rgba(255, 90, 0, 0.25);
+      --neon-orange-soft: rgba(255, 90, 0, 0.1);
+      --white: #09090b;
+      --font-sans: "Inter", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", "Cascadia Code", "Consolas", ui-monospace, monospace;
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --transition: 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(to right, rgba(9, 9, 11, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(9, 9, 11, 0.045) 1px, transparent 1px);
+      background-size: 48px 48px;
+      overflow-x: hidden;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--white);
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      background: var(--neon-orange);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: -0.05em;
+      clip-path: polygon(0 0, 82% 0, 100% 18%, 100% 100%, 18% 100%, 0 82%);
+      box-shadow: 0 0 18px var(--neon-orange-glow);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--neon-orange);
+      letter-spacing: 0.1em;
+    }
+
+    .search-box {
+      flex: 1;
+      max-width: 400px;
+      min-width: 220px;
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 9px 14px 9px 38px;
+      color: var(--white);
+      font-size: 14px;
+      font-family: var(--font-sans);
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--neon-orange);
+      box-shadow: 0 0 0 3px var(--neon-orange-soft);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 44px 24px 28px;
+    }
+
+    .hero-panel {
+      position: relative;
+      background: linear-gradient(135deg, #ffffff 0%, #f4f4f5 65%, rgba(255, 90, 0, 0.1) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 36px 36px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      flex-wrap: wrap;
+      box-shadow: 0 8px 28px rgba(9, 9, 11, 0.05);
+    }
+
+    .hero-panel::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--neon-orange), transparent 70%);
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--neon-orange);
+      background: var(--neon-orange-soft);
+      border: 1px solid rgba(255, 90, 0, 0.35);
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 14px;
+      letter-spacing: 0.06em;
+    }
+
+    .hero-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--neon-orange);
+      box-shadow: 0 0 8px var(--neon-orange);
+    }
+
+    .hero-title {
+      font-size: clamp(26px, 4vw, 40px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .hero-title span {
+      color: var(--neon-orange);
+    }
+
+    .hero-desc {
+      color: var(--text-secondary);
+      max-width: 620px;
+      font-size: 15px;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .stat-card {
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 20px;
+      min-width: 130px;
+      box-shadow: 0 2px 10px rgba(9, 9, 11, 0.04);
+    }
+
+    .stat-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .stat-value {
+      font-family: var(--font-mono);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--white);
+      margin-top: 2px;
+    }
+
+    .stat-value.accent {
+      color: var(--neon-orange);
+    }
+
+    /* Filter Bar */
+    .controls-bar {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 8px 24px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .category-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+      padding: 7px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+      font-family: var(--font-sans);
+    }
+
+    .pill-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--white);
+    }
+
+    .pill-btn.active {
+      background: var(--neon-orange);
+      color: #ffffff;
+      border-color: var(--neon-orange);
+      box-shadow: 0 0 14px var(--neon-orange-glow);
+    }
+
+    .sort-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .sort-select {
+      background: var(--bg-surface);
+      color: var(--white);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 7px 12px;
+      font-size: 13px;
+      font-family: var(--font-sans);
+      cursor: pointer;
+    }
+
+    .sort-select:focus {
+      outline: none;
+      border-color: var(--neon-orange);
+    }
+
+    /* Product Grid */
+    .catalog-section {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px 64px;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    @media (max-width: 1024px) {
+      .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-panel {
+        padding: 24px 20px;
+      }
+    }
+
+    .product-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+      position: relative;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--neon-orange);
+      box-shadow: 0 14px 32px rgba(9, 9, 11, 0.1), 0 0 0 1px rgba(255, 90, 0, 0.25);
+    }
+
+    .card-media {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: #f4f4f5;
+      overflow: hidden;
+      cursor: pointer;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+      display: block;
+    }
+
+    .product-card:hover .card-media img {
+      transform: scale(1.04);
+    }
+
+    .card-badges {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      pointer-events: none;
+    }
+
+    .badge-pill {
+      background: var(--neon-orange);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 3px;
+      letter-spacing: 0.04em;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+    }
+
+    .badge-pill.muted {
+      background: #18181b;
+      color: #ffffff;
+      border: 1px solid #3f3f46;
+    }
+
+    .sku-tag {
+      background: rgba(9, 9, 11, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #f4f4f5;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 3px;
+    }
+
+    .media-count {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(9, 9, 11, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 3px;
+    }
+
+    .card-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-cat {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--neon-orange);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 8px;
+      line-height: 1.35;
+      cursor: pointer;
+    }
+
+    .card-title:hover {
+      color: var(--neon-orange-bright);
+    }
+
+    .card-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .variant-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .variant-chip {
+      font-size: 11px;
+      color: var(--text-secondary);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      padding: 2px 8px;
+      border-radius: 3px;
+    }
+
+    .price-row {
+      margin-top: auto;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .price-now {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--white);
+    }
+
+    .price-now small {
+      font-size: 13px;
+      color: var(--neon-orange);
+      margin-right: 2px;
+    }
+
+    .price-orig {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    .discount-tag {
+      margin-left: auto;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--neon-orange);
+      background: var(--neon-orange-soft);
+      padding: 2px 6px;
+      border-radius: 3px;
+    }
+
+    .variant-notice {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #b45309;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: var(--radius-sm);
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      line-height: 1.4;
+    }
+
+    .card-actions {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+
+    .btn-fami {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--neon-orange);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      border: 1px solid var(--neon-orange);
+      transition: all var(--transition);
+      cursor: pointer;
+    }
+
+    .btn-fami:hover {
+      background: var(--neon-orange-bright);
+      box-shadow: 0 0 18px var(--neon-orange-glow);
+    }
+
+    .btn-fami-disabled {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 13px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      cursor: not-allowed;
+      user-select: none;
+    }
+
+    .btn-detail {
+      background: transparent;
+      color: var(--white);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+      font-family: var(--font-sans);
+    }
+
+    .btn-detail:hover {
+      border-color: var(--neon-orange);
+      color: var(--neon-orange);
+      background: var(--neon-orange-soft);
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 64px 24px;
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      color: var(--text-secondary);
+    }
+
+    /* Quick View Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-top: 3px solid var(--neon-orange);
+      border-radius: var(--radius-lg);
+      max-width: 960px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.8);
+      animation: modalIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.96) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 10;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+      color: #09090b;
+      font-size: 20px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all var(--transition);
+    }
+
+    .modal-close:hover {
+      border-color: var(--neon-orange);
+      color: var(--neon-orange);
+    }
+
+    .modal-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 28px;
+      padding: 28px;
+    }
+
+    @media (max-width: 780px) {
+      .modal-grid {
+        grid-template-columns: 1fr;
+        padding: 20px;
+      }
+    }
+
+    .gallery-main {
+      aspect-ratio: 4 / 3;
+      background: #f4f4f5;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .gallery-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .gallery-thumbs {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .thumb-btn {
+      width: 64px;
+      height: 48px;
+      flex: 0 0 auto;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border-subtle);
+      overflow: hidden;
+      cursor: pointer;
+      background: #f4f4f5;
+      padding: 0;
+      opacity: 0.65;
+      transition: all var(--transition);
+    }
+
+    .thumb-btn.active,
+    .thumb-btn:hover {
+      opacity: 1;
+      border-color: var(--neon-orange);
+    }
+
+    .thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .modal-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .modal-title {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .modal-desc {
+      color: var(--text-secondary);
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .modal-variants-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+
+    .modal-variants {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .variant-select-btn {
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 6px 12px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all var(--transition);
+      font-family: var(--font-sans);
+    }
+
+    .variant-select-btn.active {
+      border-color: var(--neon-orange);
+      color: var(--white);
+      background: var(--neon-orange-soft);
+    }
+
+    .specs-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 18px;
+      font-size: 13px;
+    }
+
+    .specs-table th,
+    .specs-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border-subtle);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .specs-table th {
+      width: 88px;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .specs-table td {
+      color: var(--text-secondary);
+    }
+
+    .modal-cta-wrap {
+      margin-top: auto;
+      padding-top: 12px;
+    }
+
+    .modal-cta-wrap .btn-fami,
+    .modal-cta-wrap .btn-fami-disabled {
+      width: 100%;
+      padding: 13px 18px;
+      font-size: 15px;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border-subtle);
+      background: #fafafa;
+      padding: 28px 24px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .site-footer strong {
+      color: var(--white);
+    }
+
+    .site-footer .mono {
+      font-family: var(--font-mono);
+      color: var(--neon-orange);
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#" class="brand" onclick="resetFilters(); return false;">
+        <div class="brand-mark">NX</div>
+        <div class="brand-text">
+          <span class="brand-title">NEXUS GEAR</span>
+          <span class="brand-sub">TECH CATALOG // FAMISTORE</span>
+        </div>
+      </a>
+
+      <div class="search-box">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input id="searchInput" class="search-input" type="search" placeholder="搜尋商品名稱、SKU（如 B01）、關鍵字..." autocomplete="off" />
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-panel">
+      <div>
+        <div class="hero-tag">
+          <span class="hero-dot"></span>
+          <span>DIRECT CHECKOUT VIA 全家好賣+</span>
+        </div>
+        <h1 class="hero-title">極簡科技選物 <span>//</span> 機能裝備型錄</h1>
+        <p class="hero-desc">
+          精選日常科技與桌面美學裝備。採用「一商品一連結」直連全家好賣+ 賣場結帳，無需站內註冊即可安心下單。
+        </p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-card">
+          <div class="stat-label">ONLINE SKUS</div>
+          <div id="statTotal" class="stat-value accent">06</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">READY TO BUY</div>
+          <div id="statReady" class="stat-value">04</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="controls-bar">
+    <div id="categoryPills" class="category-pills"></div>
+    <div class="sort-wrap">
+      <label for="sortSelect">排序</label>
+      <select id="sortSelect" class="sort-select">
+        <option value="default">預設推薦</option>
+        <option value="price-asc">價格：由低到高</option>
+        <option value="price-desc">價格：由高到低</option>
+      </select>
+    </div>
+  </section>
+
+  <main class="catalog-section">
+    <div id="productGrid" class="product-grid"></div>
+    <div id="emptyState" class="empty-state" style="display: none;">
+      找不到符合條件的商品，請嘗試其他關鍵字或切換分類。
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>NEXUS GEAR 科技選物型錄</strong> — 本頁面採純靜態離線架構，點擊購買將外連至 <strong>全家好賣+</strong> 官方賣場完成交易。</p>
+    <p class="mono" style="margin-top: 6px;">MODE: OFFLINE-READY // ONE-PRODUCT-ONE-LINK // BASE64 EMBEDDED ASSETS</p>
+  </footer>
+
+  <!-- Quick View Modal -->
+  <div id="quickViewModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <button id="modalCloseBtn" class="modal-close" type="button" aria-label="關閉詳情">&times;</button>
+      <div class="modal-grid">
+        <div>
+          <div class="gallery-main">
+            <img id="modalMainImg" src="" alt="" />
+          </div>
+          <div id="modalThumbs" class="gallery-thumbs"></div>
+        </div>
+        <div class="modal-info">
+          <div class="modal-meta">
+            <span id="modalBadge" class="badge-pill"></span>
+            <span id="modalSku" class="sku-tag"></span>
+            <span id="modalCat" class="card-cat" style="margin-bottom:0;"></span>
+          </div>
+          <h2 id="modalTitle" class="modal-title"></h2>
+          <p id="modalDesc" class="modal-desc"></p>
+
+          <div class="price-row" style="border-top:none; padding-top:0; margin-bottom:16px;">
+            <div id="modalPrice" class="price-now"></div>
+            <div id="modalOrigPrice" class="price-orig"></div>
+            <div id="modalDiscount" class="discount-tag"></div>
+          </div>
+
+          <div class="modal-variants-label">可選規格 / 款式（於好賣+ 賣場下單選擇）</div>
+          <div id="modalVariants" class="modal-variants"></div>
+
+          <div id="modalVariantNotice" class="variant-notice" style="display: none;">
+            <span>⚠</span>
+            <span>本商品含多款規格並共用同一賣場連結，請於好賣+ 頁面再次確認規格/數量。</span>
+          </div>
+
+          <table class="specs-table">
+            <tbody id="modalSpecsBody"></tbody>
+          </table>
+
+          <div id="modalCtaWrap" class="modal-cta-wrap"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 載入商品資料（離線雙擊 index.html 亦可正常讀取） -->
+  <script src="./products.js"></script>
+  <script>
+    (function () {
+      const state = {
+        category: "全部",
+        search: "",
+        sort: "default",
+        activeProduct: null,
+        selectedVariantIdx: 0
+      };
+
+      const els = {
+        grid: document.getElementById("productGrid"),
+        empty: document.getElementById("emptyState"),
+        pills: document.getElementById("categoryPills"),
+        search: document.getElementById("searchInput"),
+        sort: document.getElementById("sortSelect"),
+        statTotal: document.getElementById("statTotal"),
+        statReady: document.getElementById("statReady"),
+        modal: document.getElementById("quickViewModal"),
+        modalClose: document.getElementById("modalCloseBtn"),
+        modalMainImg: document.getElementById("modalMainImg"),
+        modalThumbs: document.getElementById("modalThumbs"),
+        modalBadge: document.getElementById("modalBadge"),
+        modalSku: document.getElementById("modalSku"),
+        modalCat: document.getElementById("modalCat"),
+        modalTitle: document.getElementById("modalTitle"),
+        modalDesc: document.getElementById("modalDesc"),
+        modalPrice: document.getElementById("modalPrice"),
+        modalOrigPrice: document.getElementById("modalOrigPrice"),
+        modalDiscount: document.getElementById("modalDiscount"),
+        modalVariants: document.getElementById("modalVariants"),
+        modalVariantNotice: document.getElementById("modalVariantNotice"),
+        modalSpecsBody: document.getElementById("modalSpecsBody"),
+        modalCtaWrap: document.getElementById("modalCtaWrap")
+      };
+
+      /**
+       * 判斷 famiUrl 是否為有效可點擊的好賣+ 連結
+       * 空字串、#、或包含 "..." 占位符者視為建置中
+       */
+      function isValidFamiUrl(url) {
+        if (!url || typeof url !== "string") return false;
+        const trimmed = url.trim();
+        if (!trimmed || trimmed === "#") return false;
+        if (trimmed.includes("...")) return false;
+        if (/^https?:\/\/famistore\.famiport\.com\.tw\/?$/i.test(trimmed)) return false;
+        return /^https?:\/\/.+/i.test(trimmed);
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function getDiscountPercent(price, originalPrice) {
+        if (!originalPrice || originalPrice <= price) return 0;
+        return Math.round((1 - price / originalPrice) * 100);
+      }
+
+      function renderStats() {
+        const list = Array.isArray(PRODUCTS) ? PRODUCTS : [];
+        const readyCount = list.filter(p => isValidFamiUrl(p.famiUrl)).length;
+        els.statTotal.textContent = String(list.length).padStart(2, "0");
+        els.statReady.textContent = String(readyCount).padStart(2, "0");
+      }
+
+      function renderCategories() {
+        const cats = ["全部", ...new Set(PRODUCTS.map(p => p.category))];
+        els.pills.innerHTML = cats.map(cat => {
+          const activeClass = state.category === cat ? " active" : "";
+          return `<button type="button" class="pill-btn${activeClass}" data-cat="${escapeHtml(cat)}">${escapeHtml(cat)}</button>`;
+        }).join("");
+
+        els.pills.querySelectorAll(".pill-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.category = btn.getAttribute("data-cat");
+            renderCategories();
+            renderGrid();
+          });
+        });
+      }
+
+      function getFilteredProducts() {
+        const q = state.search.trim().toLowerCase();
+        let list = PRODUCTS.filter(p => {
+          const matchCat = state.category === "全部" || p.category === state.category;
+          const matchSearch = !q ||
+            p.name.toLowerCase().includes(q) ||
+            p.sku.toLowerCase().includes(q) ||
+            p.shortDesc.toLowerCase().includes(q) ||
+            p.category.toLowerCase().includes(q);
+          return matchCat && matchSearch;
+        });
+
+        if (state.sort === "price-asc") {
+          list = [...list].sort((a, b) => a.price - b.price);
+        } else if (state.sort === "price-desc") {
+          list = [...list].sort((a, b) => b.price - a.price);
+        }
+        return list;
+      }
+
+      function buildFamiCtaHtml(product, label = "前往好賣+ 購買 ↗") {
+        if (isValidFamiUrl(product.famiUrl)) {
+          return `<a href="${escapeHtml(product.famiUrl)}" target="_blank" rel="noopener noreferrer" class="btn-fami">${escapeHtml(label)}</a>`;
+        }
+        return `<span class="btn-fami-disabled" aria-disabled="true">賣場連結建置中</span>`;
+      }
+
+      function renderGrid() {
+        const items = getFilteredProducts();
+        if (items.length === 0) {
+          els.grid.innerHTML = "";
+          els.empty.style.display = "block";
+          return;
+        }
+        els.empty.style.display = "none";
+
+        els.grid.innerHTML = items.map(p => {
+          const mainImg = (p.images && p.images[0]) || "";
+          const imgCount = (p.images && p.images.length) || 0;
+          const disc = getDiscountPercent(p.price, p.originalPrice);
+          const hasMultiVariants = Array.isArray(p.variants) && p.variants.length > 1;
+          const badgeMuted = !isValidFamiUrl(p.famiUrl) ? " muted" : "";
+
+          return `
+            <article class="product-card" data-id="${escapeHtml(p.id)}">
+              <div class="card-media" data-action="open-modal">
+                <img src="${mainImg}" alt="${escapeHtml(p.name)}" loading="lazy" />
+                <div class="card-badges">
+                  ${p.badge ? `<span class="badge-pill${badgeMuted}">${escapeHtml(p.badge)}</span>` : "<span></span>"}
+                  <span class="sku-tag">${escapeHtml(p.sku)}</span>
+                </div>
+                ${imgCount > 1 ? `<span class="media-count">${imgCount} 張實拍</span>` : ""}
+              </div>
+
+              <div class="card-body">
+                <div class="card-cat">${escapeHtml(p.category)}</div>
+                <h3 class="card-title" data-action="open-modal">${escapeHtml(p.name)}</h3>
+                <p class="card-desc">${escapeHtml(p.shortDesc)}</p>
+
+                ${Array.isArray(p.variants) && p.variants.length > 0 ? `
+                  <div class="variant-row">
+                    ${p.variants.map(v => `<span class="variant-chip">${escapeHtml(v)}</span>`).join("")}
+                  </div>
+                ` : ""}
+
+                <div class="price-row">
+                  <div class="price-now"><small>NT$</small>${p.price.toLocaleString()}</div>
+                  ${p.originalPrice > p.price ? `<div class="price-orig">NT$ ${p.originalPrice.toLocaleString()}</div>` : ""}
+                  ${disc > 0 ? `<div class="discount-tag">-${disc}%</div>` : ""}
+                </div>
+
+                ${hasMultiVariants && isValidFamiUrl(p.famiUrl) ? `
+                  <div class="variant-notice">
+                    <span>⚠</span>
+                    <span>請於好賣+ 頁面再次確認規格/數量</span>
+                  </div>
+                ` : ""}
+
+                <div class="card-actions">
+                  ${buildFamiCtaHtml(p)}
+                  <button type="button" class="btn-detail" data-action="open-modal">規格詳情</button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        els.grid.querySelectorAll('[data-action="open-modal"]').forEach(el => {
+          el.addEventListener("click", () => {
+            const card = el.closest(".product-card");
+            const prod = PRODUCTS.find(p => p.id === card.getAttribute("data-id"));
+            if (prod) openModal(prod);
+          });
+        });
+      }
+
+      function openModal(product) {
+        state.activeProduct = product;
+        state.selectedVariantIdx = 0;
+
+        const imgs = product.images && product.images.length ? product.images : [""];
+        els.modalMainImg.src = imgs[0];
+        els.modalMainImg.alt = product.name;
+
+        els.modalThumbs.innerHTML = imgs.map((src, idx) => `
+          <button type="button" class="thumb-btn${idx === 0 ? " active" : ""}" data-idx="${idx}" aria-label="檢視圖片 ${idx + 1}">
+            <img src="${src}" alt="${escapeHtml(product.name)} 縮圖 ${idx + 1}" />
+          </button>
+        `).join("");
+
+        els.modalThumbs.querySelectorAll(".thumb-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.getAttribute("data-idx"));
+            els.modalMainImg.src = imgs[idx];
+            els.modalThumbs.querySelectorAll(".thumb-btn").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+          });
+        });
+
+        els.modalBadge.textContent = product.badge || "精選";
+        els.modalBadge.className = "badge-pill" + (!isValidFamiUrl(product.famiUrl) ? " muted" : "");
+        els.modalSku.textContent = `SKU // ${product.sku}`;
+        els.modalCat.textContent = product.category;
+        els.modalTitle.textContent = product.name;
+        els.modalDesc.textContent = product.shortDesc;
+
+        els.modalPrice.innerHTML = `<small>NT$</small>${product.price.toLocaleString()}`;
+        if (product.originalPrice > product.price) {
+          els.modalOrigPrice.textContent = `NT$ ${product.originalPrice.toLocaleString()}`;
+          els.modalOrigPrice.style.display = "block";
+          const disc = getDiscountPercent(product.price, product.originalPrice);
+          els.modalDiscount.textContent = `-${disc}%`;
+          els.modalDiscount.style.display = "block";
+        } else {
+          els.modalOrigPrice.style.display = "none";
+          els.modalDiscount.style.display = "none";
+        }
+
+        const variants = Array.isArray(product.variants) ? product.variants : [];
+        els.modalVariants.innerHTML = variants.map((v, idx) => `
+          <button type="button" class="variant-select-btn${idx === 0 ? " active" : ""}" data-vidx="${idx}">${escapeHtml(v)}</button>
+        `).join("");
+
+        els.modalVariants.querySelectorAll(".variant-select-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            els.modalVariants.querySelectorAll(".variant-select-btn").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+          });
+        });
+
+        els.modalVariantNotice.style.display = (variants.length > 1 && isValidFamiUrl(product.famiUrl)) ? "flex" : "none";
+
+        const specs = product.specs || {};
+        const srcName = product.imageSource ? product.imageSource.fileName : "-";
+        els.modalSpecsBody.innerHTML = `
+          <tr><th>材質</th><td>${escapeHtml(specs.material || "-")}</td></tr>
+          <tr><th>尺寸</th><td>${escapeHtml(specs.size || "-")}</td></tr>
+          <tr><th>包裝</th><td>${escapeHtml(specs.package || "-")}</td></tr>
+          <tr><th>圖資檔名</th><td style="font-family:var(--font-mono);font-size:12px;">${escapeHtml(srcName)}</td></tr>
+        `;
+
+        els.modalCtaWrap.innerHTML = buildFamiCtaHtml(product, "前往全家好賣+ 結帳 ↗");
+        els.modal.classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeModal() {
+        els.modal.classList.remove("open");
+        document.body.style.overflow = "";
+        state.activeProduct = null;
+      }
+
+      window.resetFilters = function () {
+        state.category = "全部";
+        state.search = "";
+        state.sort = "default";
+        els.search.value = "";
+        els.sort.value = "default";
+        renderCategories();
+        renderGrid();
+      };
+
+      els.search.addEventListener("input", (e) => {
+        state.search = e.target.value;
+        renderGrid();
+      });
+
+      els.sort.addEventListener("change", (e) => {
+        state.sort = e.target.value;
+        renderGrid();
+      });
+
+      els.modalClose.addEventListener("click", closeModal);
+      els.modal.addEventListener("click", (e) => {
+        if (e.target === els.modal) closeModal();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && els.modal.classList.contains("open")) {
+          closeModal();
+        }
+      });
+
+      renderStats();
+      renderCategories();
+      renderGrid();
+    })();
+  </script>
+</body>
+</html>
